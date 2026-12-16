@@ -1,16 +1,24 @@
-name: Test Telegram
+name: Telegram Bot
 
 on:
   workflow_dispatch:
 
 jobs:
-  check:
+  bot:
     runs-on: ubuntu-latest
     steps:
-      - name: Download repository files
+      - name: Download files
         uses: actions/checkout@v4
 
-      - name: Check Telegram connection
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install libraries
+        run: pip install -r requirements.txt
+
+      - name: Start bot
         env:
           BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-        run: python test_telegram.py
+        run: python bot.py
